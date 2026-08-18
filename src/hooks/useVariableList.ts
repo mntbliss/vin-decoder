@@ -6,7 +6,7 @@ const CACHE_KEY = 'vin-decoder-variables';
 
 function readCachedVariables(): VariableCache | null {
   try {
-    const parsed: unknown = JSON.parse(sessionStorage.getItem(CACHE_KEY) ?? 'null');
+    const parsed: unknown = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null');
     if (!parsed || typeof parsed !== 'object') return null;
     const cache = parsed as VariableCache;
     return Array.isArray(cache.results) ? cache : null;
@@ -17,7 +17,7 @@ function readCachedVariables(): VariableCache | null {
 
 function cacheVariables(payload: VariableCache): void {
   try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+    localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
   } catch {
     // Ignore quota / private-mode failures.
   }
